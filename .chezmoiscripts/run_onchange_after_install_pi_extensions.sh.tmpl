@@ -4,6 +4,9 @@
 
 set -euo pipefail
 
+# mise lives in ~/.local/bin on a fresh machine and is not on PATH yet.
+export PATH="$HOME/.local/bin:$PATH"
+
 PI_AGENT_DIR="{{ .chezmoi.homeDir }}/.pi/agent"
 PI_DIFF_UI_DIR="$PI_AGENT_DIR/extensions/pi-diff-ui"
 SIRDAR_DIR="$PI_AGENT_DIR/extensions/sirdar"
