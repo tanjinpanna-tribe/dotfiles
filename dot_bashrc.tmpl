@@ -50,3 +50,6 @@ fi
 if command -v lazygit >/dev/null; then
   alias lg="lazygit"
 fi
+
+# Untracked, per-machine settings (private tools, PATH entries etc.)
+[[ -f ~/.bashrc.local ]] && source ~/.bashrc.local
