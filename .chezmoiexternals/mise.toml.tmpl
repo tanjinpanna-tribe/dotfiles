@@ -1,7 +1,17 @@
+{{- /* Pinned: dot_config/mise/mise.lock is generated with this mise version. A newer mise rewrites
+       the lock during install (and once dropped a backend we used), so bump both together:
+       new version + SHASUMS256.txt from https://github.com/jdx/mise/releases, then `mise lock -g`. */ -}}
 {{- if not (lookPath "mise") -}}
-{{- $miseOS := .chezmoi.os | replace "darwin" "macos" -}}
+{{- $version := "2026.12.14" -}}
+{{- $sums := dict
+  "macos-arm64" "7c6b84b0b74f7533a48f46bec110ec9166da7fd06c884a62e95e0233cab1bf7c"
+  "macos-x64" "856f593295d412f8b611189b2247300f5c4a84668ca60e6974a16587b72610d1"
+  "linux-arm64" "ccb47c46a9e728ab2fb7943219d8ea42ab290084febd5fe090253d1a6484aba7"
+  "linux-x64" "84f22ab67d913ff12e98d6275c0a5aa4d11bcfa6cd2e55deda364982575c336a" -}}
+{{- $platform := printf "%s-%s" (.chezmoi.os | replace "darwin" "macos") (.chezmoi.arch | replace "amd64" "x64") -}}
 [".local/bin/mise"]
 type = "file"
 executable = true
-url = "https://mise.jdx.dev/mise-latest-{{$miseOS}}-{{.chezmoi.arch}}"
+url = "https://github.com/jdx/mise/releases/download/v{{ $version }}/mise-v{{ $version }}-{{ $platform }}"
+checksum.sha256 = {{ index $sums $platform | quote }}
 {{- end -}}

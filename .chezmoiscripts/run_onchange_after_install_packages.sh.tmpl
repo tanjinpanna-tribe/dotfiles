@@ -4,13 +4,15 @@
 
 set -euo pipefail
 
-MISE_BIN_PATH="{{ if $m := lookPath "mise" }}{{ $m }}{{ else if $l := lookPath (joinPath .chezmoi.homeDir ".local/bin/mise") }}{{ $l }}{{ else }}mise{{ end }}"
+# Resolve mise at run time: on a fresh machine chezmoi downloads it to ~/.local/bin during this apply.
+export PATH="$HOME/.local/bin:$PATH"
 
-$MISE_BIN_PATH trust {{ .chezmoi.homeDir }}/.config/mise
-$MISE_BIN_PATH install
+mise trust {{ .chezmoi.homeDir }}/.config/mise
+mise install
 
 # herdr agent hooks go stale on herdr upgrades; reinstall after every package change.
 # Non-fatal: a failure here shouldn't abort apply on machines missing an agent.
 for agent in claude pi codex; do
-  $MISE_BIN_PATH exec -- herdr integration install "$agent" || echo "herdr: $agent integration failed" >&2
+  [ -d "$HOME/.$agent" ] || continue  # agent not on this machine
+  mise exec -- herdr integration install "$agent" || echo "herdr: $agent integration failed" >&2
 done
