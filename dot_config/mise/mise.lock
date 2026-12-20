@@ -5,15 +5,19 @@ version = "2.36.3"
 backend = "aqua:aws/aws-cli"
 
 [tools.aws."platforms.linux-arm64"]
+checksum = "sha256:ccaa73fdfaa63346170b16890d994e2af134916226255390f78e238b4ce5a270"
 url = "https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.36.3.zip"
 
 [tools.aws."platforms.linux-arm64-musl"]
+checksum = "sha256:ccaa73fdfaa63346170b16890d994e2af134916226255390f78e238b4ce5a270"
 url = "https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.36.3.zip"
 
 [tools.aws."platforms.linux-x64"]
+checksum = "sha256:512949c6175e7736e77761661d2e73809152c35914abd032ca00d4758e4041de"
 url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.36.3.zip"
 
 [tools.aws."platforms.linux-x64-musl"]
+checksum = "sha256:512949c6175e7736e77761661d2e73809152c35914abd032ca00d4758e4041de"
 url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.36.3.zip"
 
 [tools.aws."platforms.macos-arm64"]
@@ -21,7 +25,12 @@ checksum = "blake3:8c349cab4aa131361b4c7b72f94dbd25ce804c69355bd8f925a55bda5939c
 url = "https://awscli.amazonaws.com/AWSCLIV2-2.36.3.pkg"
 
 [tools.aws."platforms.macos-x64"]
+checksum = "sha256:b5ef826873172cfa740bd099a79c3fa97e8245bb2a2fe3a62a0c738788930919"
 url = "https://awscli.amazonaws.com/AWSCLIV2-2.36.3.pkg"
+
+[tools.aws."platforms.windows-x64"]
+checksum = "sha256:a0b44e2273fce6a1e8a3a7787bc1aee73f17633d8b4d62c857848b1d06a52d60"
+url = "https://awscli.amazonaws.com/AWSCLIV2-2.36.3.msi"
 
 [[tools.azure-cli]]
 version = "2.83.0"
@@ -880,29 +889,36 @@ version = "0.9.8"
 backend = "aqua:ajeetdsouza/zoxide"
 
 [tools.zoxide."platforms.linux-arm64"]
+checksum = "sha256:078cc9cc8cedb6c45edb84c0f5bad53518c610859c73bdb3009a52b89652c103"
 url = "https://github.com/ajeetdsouza/zoxide/releases/download/v0.9.8/zoxide-0.9.8-aarch64-unknown-linux-musl.tar.gz"
 url_api = "https://api.github.com/repos/ajeetdsouza/zoxide/releases/assets/258335142"
 
 [tools.zoxide."platforms.linux-arm64-musl"]
+checksum = "sha256:078cc9cc8cedb6c45edb84c0f5bad53518c610859c73bdb3009a52b89652c103"
 url = "https://github.com/ajeetdsouza/zoxide/releases/download/v0.9.8/zoxide-0.9.8-aarch64-unknown-linux-musl.tar.gz"
 url_api = "https://api.github.com/repos/ajeetdsouza/zoxide/releases/assets/258335142"
 
 [tools.zoxide."platforms.linux-x64"]
+checksum = "sha256:4092ee38aa1efde42e4efb2f9c872df5388198aacae7f1a74e5eb5c3cc7f531c"
 url = "https://github.com/ajeetdsouza/zoxide/releases/download/v0.9.8/zoxide-0.9.8-x86_64-unknown-linux-musl.tar.gz"
 url_api = "https://api.github.com/repos/ajeetdsouza/zoxide/releases/assets/258335140"
 
 [tools.zoxide."platforms.linux-x64-musl"]
+checksum = "sha256:4092ee38aa1efde42e4efb2f9c872df5388198aacae7f1a74e5eb5c3cc7f531c"
 url = "https://github.com/ajeetdsouza/zoxide/releases/download/v0.9.8/zoxide-0.9.8-x86_64-unknown-linux-musl.tar.gz"
 url_api = "https://api.github.com/repos/ajeetdsouza/zoxide/releases/assets/258335140"
 
 [tools.zoxide."platforms.macos-arm64"]
+checksum = "sha256:3d1ec4af7f3d351629f500b432e6c735caf3216ab3eaa76dbe8ffbc8f3006f5a"
 url = "https://github.com/ajeetdsouza/zoxide/releases/download/v0.9.8/zoxide-0.9.8-aarch64-apple-darwin.tar.gz"
 url_api = "https://api.github.com/repos/ajeetdsouza/zoxide/releases/assets/258335957"
 
 [tools.zoxide."platforms.macos-x64"]
+checksum = "sha256:cfa865ffd1ba87df2962f40ebd80c366f1d2b484f0c05b6da6b0104f50822f86"
 url = "https://github.com/ajeetdsouza/zoxide/releases/download/v0.9.8/zoxide-0.9.8-x86_64-apple-darwin.tar.gz"
 url_api = "https://api.github.com/repos/ajeetdsouza/zoxide/releases/assets/258335105"
 
 [tools.zoxide."platforms.windows-x64"]
+checksum = "sha256:15dbd23ae3d98e2a745d0e8e3f0292402f0a2269b47519b81a6e994baca5db2b"
 url = "https://github.com/ajeetdsouza/zoxide/releases/download/v0.9.8/zoxide-0.9.8-x86_64-pc-windows-msvc.zip"
 url_api = "https://api.github.com/repos/ajeetdsouza/zoxide/releases/assets/258335168"
