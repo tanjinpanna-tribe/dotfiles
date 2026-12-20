@@ -18,4 +18,10 @@
 {{- if .chezmoi.stdin }}{{ $live = .chezmoi.stdin | fromJson }}{{ end -}}
 {{- $s := merge $live $defaults -}}
 {{- $s = setValueAtPath "statusLine" (dict "type" "command" "command" (printf "bash %s/.claude/statusline-command.sh" .chezmoi.homeDir)) $s -}}
+
+{{- /* Nothing changed in substance: return the live bytes untouched, so key order written by other tools (herdr, pi) does not churn on every apply. */ -}}
+{{- if and .chezmoi.stdin (eq (.chezmoi.stdin | fromJson | toJson) (toJson $s)) -}}
+{{ .chezmoi.stdin }}
+{{- else -}}
 {{ $s | toPrettyJson }}
+{{- end -}}
